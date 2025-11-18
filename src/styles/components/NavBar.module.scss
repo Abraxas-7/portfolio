@@ -1,0 +1,37 @@
+.navLink {
+  position: relative;
+  display: inline-block; /* IMPORTANTE */
+  padding-bottom: 3px;
+
+  transition:
+    color 0.25s ease,
+    font-size 0.25s ease,
+    font-weight 0.25s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0px;
+    transform: translateX(-50%);
+    height: 2px;
+    width: 0;
+    background-color: var(--accent);
+    border-radius: 2px;
+    transition: width 0.25s ease;
+  }
+}
+
+.navLink:hover::after {
+  width: 40%;
+}
+
+.activeLink {
+  font-weight: 600 !important; /* forza contro Tailwind */
+  font-size: 1.07rem !important; /* leggero aumento */
+  color: var(--accent);
+
+  &::after {
+    width: 50%;
+  }
+}

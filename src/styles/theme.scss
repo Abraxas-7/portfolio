@@ -1,0 +1,19 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --accent: #f2c200;
+
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+}
+
+.dark {
+  --bg: #0d0d0d;
+  --text: #eeeeee;
+  --accent: #9830e2;
+
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+}

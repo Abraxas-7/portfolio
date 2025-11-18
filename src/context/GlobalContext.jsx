@@ -9,7 +9,7 @@ const GlobalProvider = ({ children }) => {
     <GlobalContext.Provider
       value={
         {
-          // thins added to the context
+          // things added to the context
         }
       }
     >
