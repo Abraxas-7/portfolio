@@ -1,14 +1,8 @@
+/* ============================
+   DARK THEME
+   ============================ */
 :root {
-  --bg: #ffffff;
-  --text: #111111;
-  --accent: #f2c200;
-
-  --color-bg: var(--bg);
-  --color-text: var(--text);
-  --color-accent: var(--accent);
-}
-
-.dark {
+  /* BASE UI COLORS */
   --bg: #0d0d0d;
   --text: #eeeeee;
   --accent: #9830e2;
@@ -16,4 +10,29 @@
   --color-bg: var(--bg);
   --color-text: var(--text);
   --color-accent: var(--accent);
+
+  /* LIQUID ETHER COLORS — Dark */
+  --liquid-1: #5227FF;   /* bright electric purple */
+  --liquid-2: #FF9FFC;   /* vivid neon magenta */
+  --liquid-3: #B19EEF;   /* deep royal violet */
+}
+
+
+/* ============================
+   LIGHT THEME 
+   ============================ */
+.light {
+  /* BASE UI COLORS */
+  --bg: #ffffff;
+  --text: #111111;
+  --accent: #f2c200;
+
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+
+  /* LIQUID ETHER COLORS — Gold */
+  --liquid-1: #f2c200;   /* primary gold */
+  --liquid-2: #ffdd66;   /* soft warm gold */
+  --liquid-3: #b38f00;   /* deep rich gold */
 }

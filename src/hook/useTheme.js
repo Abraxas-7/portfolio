@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 
 export default function useTheme() {
   const [theme, setTheme] = useState(() => {
-    // Default: DARK
-    return localStorage.getItem("theme") || "dark";
+    return localStorage.getItem("theme") || "dark"; // default DARK
   });
 
   const toggleTheme = () => {
@@ -11,8 +10,13 @@ export default function useTheme() {
   };
 
   useEffect(() => {
-    document.body.classList.remove("light", "dark");
-    document.body.classList.add(theme);
+    // rimuove le classi
+    document.documentElement.classList.remove("light");
+
+    if (theme === "light") {
+      document.documentElement.classList.add("light");
+    }
+
     localStorage.setItem("theme", theme);
   }, [theme]);
 

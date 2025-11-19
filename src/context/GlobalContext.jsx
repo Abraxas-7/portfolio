@@ -1,17 +1,21 @@
 import { createContext, useContext } from "react";
+import useTheme from "../hook/useTheme";
+import useLang from "../hook/useLang";
 
 const GlobalContext = createContext();
 
 const GlobalProvider = ({ children }) => {
-  // fetch or thing to ad to the context
+  const { theme, toggleTheme } = useTheme();
+  const { lang, setLang } = useLang();
 
   return (
     <GlobalContext.Provider
-      value={
-        {
-          // things added to the context
-        }
-      }
+      value={{
+        theme,
+        toggleTheme,
+        lang,
+        setLang,
+      }}
     >
       {children}
     </GlobalContext.Provider>

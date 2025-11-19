@@ -1,26 +1,38 @@
 import { useState } from "react";
-
-import useTheme from "../hook/useTheme";
+import { useGlobalContext } from "../context/GlobalContext";
 
 import GlassSurface from "../components/ui/GlassSurface/GlassSurface";
-
+import DecryptedText from "../components/ui/DecryptedText/DecryptedText";
 import FlagIT from "../components/ui/flags/FlagIT";
 import FlagEN from "../components/ui/flags/FlagEN";
-
 import SunIcon from "./ui/icons/SunIcon";
 import MoonIcon from "./ui/icons/MoonIcon";
 
 import styles from "../styles/components/NavBar.module.scss";
 
-export default function NavBar({ lang, setLang, items }) {
+export default function NavBar({ items, className = "" }) {
+  const { lang, setLang, theme, toggleTheme } = useGlobalContext();
   const [active, setActive] = useState("#home");
-  const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="container mx-auto py-8">
-      <GlassSurface width="100%">
+    <div className={`container mx-auto py-4 ${className}`}>
+      <GlassSurface
+        width="100%"
+        borderRadius={50}
+        backgroundOpacity={0.1}
+        saturation={1}
+        borderWidth={0.07}
+        displace={0.5}
+        distortionScale={-180}
+        redOffset={5}
+        greenOffset={15}
+        blueOffset={25}
+        brightness={60}
+        opacity={0.8}
+        mixBlendMode="screen"
+      >
         <div className="flex items-center justify-between px-6 py-3 w-full">
-          {/* LEFT → Navigation */}
+          {/* LEFT NAV */}
           <nav>
             <ul className="flex items-center gap-6">
               {items.map((item) => (
@@ -32,38 +44,51 @@ export default function NavBar({ lang, setLang, items }) {
                       active === item.link ? styles.activeLink : ""
                     }`}
                   >
-                    {item.label[lang]}
+                    <DecryptedText
+                      text={item.label[lang]}
+                      animateOn="change"
+                      speed={35}
+                      maxIterations={10}
+                      sequential
+                      revealDirection="start"
+                    />
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          {/* RIGHT → Settings */}
+          {/* RIGHT SETTINGS */}
           <div className="flex items-center gap-6">
-            {/* Language Switch */}
             <div className="flex items-center gap-3">
-              <button
-                onClick={() => setLang("it")}
-                className="focus:outline-none"
-              >
+              <button onClick={() => setLang("it")}>
                 <FlagIT active={lang === "it"} />
               </button>
-
-              <button
-                onClick={() => setLang("en")}
-                className="focus:outline-none"
-              >
+              <button onClick={() => setLang("en")}>
                 <FlagEN active={lang === "en"} />
               </button>
             </div>
-
-            {/* Theme Switch */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-white/10 transition"
+              className="rounded-full hover:bg-white/10 transition flex items-center justify-center w-10 h-10"
             >
-              {theme === "dark" ? <MoonIcon active /> : <SunIcon active />}
+              <span className={styles.themeWrapper}>
+                <span
+                  className={`${styles.themeInner} ${styles.iconBase} ${
+                    theme === "dark" ? styles.iconActive : styles.iconExit
+                  }`}
+                >
+                  <MoonIcon active={theme === "dark"} />
+                </span>
+
+                <span
+                  className={`${styles.themeInner} ${styles.iconBase} ${
+                    theme === "light" ? styles.iconActive : styles.iconExit
+                  }`}
+                >
+                  <SunIcon active={theme === "light"} />
+                </span>
+              </span>
             </button>
           </div>
         </div>
