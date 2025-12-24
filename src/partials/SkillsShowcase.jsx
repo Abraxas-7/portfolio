@@ -1,6 +1,11 @@
 import LogoLoop from "../components/ui/LogoLoop/LogoLoop";
+import { useGlobalContext } from "../context/GlobalContext";
 
 export default function SkillsShowcase() {
+  const { theme } = useGlobalContext();
+
+  const fadeOutColor = theme === "light" ? "#ffffff" : "#0d0d0d";
+
   const languages = [
     { src: "../../public/logos/git.png", alt: "Git" },
     { src: "../../public/logos/git.png", alt: "Git" },
@@ -35,6 +40,7 @@ export default function SkillsShowcase() {
           logoHeight={40}
           pauseOnHover
           fadeOut
+          fadeOutColor={fadeOutColor}
           scaleOnHover
         />
       </div>
@@ -48,6 +54,7 @@ export default function SkillsShowcase() {
           logoHeight={40}
           pauseOnHover
           fadeOut
+          fadeOutColor={fadeOutColor}
           scaleOnHover
         />
       </div>
@@ -61,6 +68,7 @@ export default function SkillsShowcase() {
           logoHeight={38}
           pauseOnHover
           fadeOut
+          fadeOutColor={fadeOutColor}
           scaleOnHover
         />
       </div>
